@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#002d24">
+  <meta name="theme-color" content="#031d18">
   <title>Veer Game Admin Panel</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,7 @@
       width: 100%;
       min-height: 100%;
       font-family: "Poppins", sans-serif;
-      background: #00251e;
+      background: #031d18;
       color: #ffffff;
     }
 
@@ -30,7 +30,7 @@
       overflow-x: hidden;
     }
 
-    .veer-page {
+    .page {
       position: relative;
       isolation: isolate;
       min-height: 100svh;
@@ -38,72 +38,72 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 55px 18px 35px;
+      padding: 32px 16px 26px;
       background:
         radial-gradient(
-          circle at 50% -5%,
-          rgba(29, 225, 164, 0.17),
-          transparent 34%
+          circle at 50% -10%,
+          rgba(38, 239, 170, 0.22),
+          transparent 38%
         ),
         radial-gradient(
-          circle at 8% 65%,
-          rgba(0, 183, 147, 0.11),
-          transparent 28%
+          circle at 90% 90%,
+          rgba(15, 187, 174, 0.16),
+          transparent 30%
         ),
         linear-gradient(
-          180deg,
-          #003b2f 0%,
-          #002d25 47%,
-          #001f1a 100%
+          155deg,
+          #063d31 0%,
+          #03261f 48%,
+          #021713 100%
         );
     }
 
-    .veer-page::before {
+    .page::before {
       content: "";
       position: absolute;
-      inset: 0;
+      inset: -80px;
       z-index: -3;
-      opacity: 0.16;
+      opacity: 0.20;
       background-image:
         linear-gradient(
-          rgba(99, 255, 207, 0.08) 1px,
+          rgba(93, 255, 206, 0.07) 1px,
           transparent 1px
         ),
         linear-gradient(
           90deg,
-          rgba(99, 255, 207, 0.08) 1px,
+          rgba(93, 255, 206, 0.07) 1px,
           transparent 1px
         );
-      background-size: 52px 52px;
-      animation: gridMove 18s linear infinite;
-      mask-image: linear-gradient(to bottom, black, transparent 90%);
+      background-size: 48px 48px;
+      transform: perspective(500px) rotateX(58deg) scale(1.4);
+      animation: grid 16s linear infinite;
     }
 
-    .glow {
+    .aurora {
       position: absolute;
       z-index: -2;
-      width: 330px;
-      height: 330px;
+      width: 360px;
+      height: 360px;
       border-radius: 50%;
-      background: #13e2a2;
-      filter: blur(115px);
-      opacity: 0.12;
-      animation: glowMove 8s ease-in-out infinite alternate;
+      filter: blur(100px);
+      opacity: 0.14;
+      animation: aurora 9s ease-in-out infinite alternate;
     }
 
-    .glow.one {
+    .aurora.a {
       top: -180px;
-      left: -130px;
+      left: -160px;
+      background: #23eba6;
     }
 
-    .glow.two {
-      right: -160px;
-      bottom: -190px;
-      background: #08c9c1;
+    .aurora.b {
+      right: -170px;
+      bottom: -180px;
+      background: #16cbd0;
       animation-delay: -4s;
     }
 
-    .particle-box {
+    .dots {
       position: absolute;
       inset: 0;
       z-index: -1;
@@ -111,158 +111,149 @@
       pointer-events: none;
     }
 
-    .particle {
+    .dot {
       position: absolute;
       bottom: -20px;
       width: 4px;
       height: 4px;
       border-radius: 50%;
-      background: #62ffd0;
-      box-shadow: 0 0 11px #42eeb9;
+      background: #4ef3bd;
+      box-shadow: 0 0 13px #38e8ae;
       opacity: 0;
-      animation: particleUp linear infinite;
+      animation: rise linear infinite;
     }
 
-    .page-wrap {
-      width: min(100%, 540px);
-      animation: cardEnter 0.8s ease both;
+    .wrap {
+      width: min(100%, 520px);
+      animation: enter 0.75s cubic-bezier(.2, .8, .2, 1) both;
     }
 
-    .download-card {
+    .card {
       position: relative;
+      padding: 1px;
       overflow: hidden;
-      border: 1px solid rgba(187, 255, 234, 0.24);
-      border-radius: 38px;
+      border-radius: 34px;
       background: linear-gradient(
-        155deg,
-        rgba(17, 92, 75, 0.94),
-        rgba(5, 56, 47, 0.95)
+        145deg,
+        rgba(157, 255, 224, 0.5),
+        rgba(42, 229, 170, 0.08),
+        rgba(134, 255, 221, 0.27)
       );
       box-shadow:
-        0 32px 90px rgba(0, 0, 0, 0.48),
-        0 0 0 1px rgba(72, 255, 198, 0.04),
-        inset 0 1px 0 rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+        0 35px 100px rgba(0, 0, 0, 0.48),
+        0 0 55px rgba(37, 232, 170, 0.08);
     }
 
-    .download-card::before {
-      content: "";
-      position: absolute;
-      top: -120px;
-      left: 50%;
-      width: 280px;
-      height: 210px;
-      transform: translateX(-50%);
-      border-radius: 50%;
-      background: rgba(44, 255, 187, 0.08);
-      filter: blur(30px);
-      pointer-events: none;
-    }
-
-    .card-content {
+    .card-inner {
       position: relative;
-      padding: 35px 32px 27px;
+      overflow: hidden;
+      padding: 38px 34px 0;
+      border-radius: 33px;
+      background:
+        radial-gradient(
+          circle at 50% 0,
+          rgba(57, 235, 180, 0.13),
+          transparent 33%
+        ),
+        linear-gradient(
+          150deg,
+          rgba(13, 83, 67, 0.98),
+          rgba(5, 50, 42, 0.98)
+        );
       text-align: center;
     }
 
-    .official-badge {
-      width: max-content;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 auto 24px;
-      padding: 8px 14px;
-      border: 1px solid rgba(112, 255, 211, 0.25);
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.13);
-      color: #a8f6dd;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 1.1px;
-      text-transform: uppercase;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    .card-inner::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 45%;
+      height: 180%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.045),
+        transparent
+      );
+      transform: rotate(18deg);
+      animation: cardShine 7s ease-in-out infinite;
+      pointer-events: none;
     }
 
-    .official-badge i {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #44f0a8;
-      box-shadow: 0 0 11px #44f0a8;
-      animation: statusBlink 1.7s ease-in-out infinite;
-    }
-
-    .app-logo {
+    .logo-wrap {
       position: relative;
-      width: 156px;
-      height: 156px;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 29px;
-      border: 11px solid #f6fffc;
-      border-radius: 42px;
+      width: 142px;
+      height: 142px;
+      margin: 0 auto 27px;
+    }
+
+    .logo-ring {
+      position: absolute;
+      inset: -9px;
+      border: 1px solid rgba(85, 255, 203, 0.22);
+      border-radius: 40px;
+      animation: ring 2.6s ease-in-out infinite;
+    }
+
+    .logo {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 9px solid #f4fffb;
+      border-radius: 36px;
       background: radial-gradient(
-        circle at 35% 25%,
-        #303735,
-        #171b1a 55%,
-        #101312
+        circle at 40% 20%,
+        #343a38,
+        #181d1b 55%,
+        #111513
       );
       box-shadow:
-        0 16px 35px rgba(0, 0, 0, 0.42),
-        0 0 0 2px #21d69b,
-        0 0 34px rgba(52, 255, 190, 0.17);
+        0 17px 38px rgba(0, 0, 0, 0.38),
+        0 0 0 2px #2bdca2,
+        0 0 34px rgba(47, 238, 179, 0.15);
       animation: logoFloat 4s ease-in-out infinite;
     }
 
-    .app-logo::before {
+    .logo::after {
       content: "";
       position: absolute;
-      inset: -16px;
-      border: 1px solid rgba(83, 255, 200, 0.16);
-      border-radius: 48px;
-      animation: logoPulse 2.5s ease-in-out infinite;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.08),
+        transparent 38%
+      );
+      pointer-events: none;
     }
 
-    .logo-name {
-      position: relative;
-      font-size: 20px;
+    .cards-icon {
+      width: 42px;
+      height: 30px;
+      margin-bottom: 2px;
+      overflow: visible;
+    }
+
+    .logo-word {
+      font-size: 18px;
       font-weight: 800;
-      letter-spacing: -1.2px;
+      letter-spacing: -1px;
       font-style: italic;
-      text-shadow:
-        0 2px 4px #000000,
-        0 0 12px rgba(255, 255, 255, 0.12);
+      text-shadow: 0 2px 5px #000000;
     }
 
-    .logo-name span {
-      color: #36e5a8;
-    }
-
-    .logo-name i {
-      position: absolute;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #ffdd5c;
-      box-shadow: 0 0 8px #ffcf30;
-    }
-
-    .logo-name i:nth-child(1) {
-      top: -9px;
-      left: 16px;
-    }
-
-    .logo-name i:nth-child(2) {
-      top: -5px;
-      right: 13px;
-      background: #ff5f66;
-      box-shadow: 0 0 8px #ff5f66;
+    .logo-word span {
+      color: #32e4a6;
     }
 
     h1 {
-      font-size: clamp(38px, 8vw, 53px);
-      line-height: 1.08;
+      font-size: clamp(38px, 8vw, 52px);
+      line-height: 1.05;
       font-weight: 800;
       letter-spacing: -2px;
     }
@@ -272,204 +263,200 @@
     }
 
     .subtitle {
-      max-width: 420px;
-      margin: 19px auto 30px;
-      color: #a8bbb5;
-      font-size: 15px;
+      max-width: 390px;
+      margin: 17px auto 27px;
+      color: #adc0ba;
+      font-size: 14px;
       font-weight: 600;
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
-    .app-data {
+    .meta {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       overflow: hidden;
-      margin-bottom: 33px;
-      border: 1px solid rgba(215, 255, 243, 0.31);
-      border-radius: 21px;
+      margin-bottom: 29px;
+      border: 1px solid rgba(208, 255, 240, 0.27);
+      border-radius: 18px;
       background: rgba(255, 255, 255, 0.025);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
     }
 
-    .data-item {
-      padding: 17px 8px 16px;
+    .meta-item {
+      padding: 15px 7px;
     }
 
-    .data-item + .data-item {
-      border-left: 1px solid rgba(215, 255, 243, 0.21);
+    .meta-item + .meta-item {
+      border-left: 1px solid rgba(208, 255, 240, 0.18);
     }
 
-    .data-item small {
+    .meta-item small {
       display: block;
-      margin-bottom: 5px;
-      color: #a6bcb5;
-      font-size: 11px;
+      margin-bottom: 4px;
+      color: #91a9a1;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
     }
 
-    .data-item strong {
+    .meta-item strong {
       display: block;
-      color: #f8fffc;
-      font-size: 19px;
+      color: #f8fffd;
+      font-size: 18px;
       font-weight: 700;
     }
 
-    .download-button {
+    .download {
       position: relative;
-      width: 100%;
-      min-height: 75px;
+      min-height: 68px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 11px;
       overflow: hidden;
-      border: 0;
-      border-radius: 22px;
+      border-radius: 18px;
       background: linear-gradient(
-        105deg,
-        #31e978 0%,
-        #22e3ac 55%,
-        #20d4d7 100%
+        100deg,
+        #35e87f,
+        #27e2ad,
+        #25d2d2,
+        #35e87f
       );
-      background-size: 180% 100%;
-      color: #052c22;
-      box-shadow: 0 15px 35px rgba(17, 226, 157, 0.22);
-      font-family: "Poppins", sans-serif;
-      font-size: 21px;
+      background-size: 250% 100%;
+      color: #042a20;
+      box-shadow: 0 14px 34px rgba(29, 226, 158, 0.24);
+      font-size: 19px;
       font-weight: 800;
       text-decoration: none;
       animation:
-        buttonGradient 4s ease infinite,
-        buttonGlow 2.3s ease-in-out infinite;
+        buttonFlow 5s linear infinite,
+        buttonPulse 2.4s ease-in-out infinite;
       transition:
         transform 0.25s ease,
         filter 0.25s ease;
     }
 
-    .download-button:hover {
-      transform: translateY(-3px) scale(1.012);
-      filter: brightness(1.07);
+    .download:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.06);
     }
 
-    .download-button::before {
+    .download::before {
       content: "";
       position: absolute;
-      top: -65%;
-      left: -75%;
-      width: 42%;
-      height: 230%;
-      background: rgba(255, 255, 255, 0.45);
-      transform: rotate(24deg);
-      animation: shine 3.2s ease-in-out infinite;
+      top: -70%;
+      left: -60%;
+      width: 35%;
+      height: 240%;
+      background: rgba(255, 255, 255, 0.55);
+      transform: rotate(22deg);
+      animation: shine 3.1s ease-in-out infinite;
     }
 
-    .download-button svg {
-      width: 26px;
-      height: 26px;
+    .download svg {
+      width: 24px;
+      height: 24px;
       fill: currentColor;
     }
 
-    .install-note {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      margin-top: 19px;
-      color: #aebeb9;
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1.55;
-    }
-
-    .install-note svg {
-      width: 15px;
-      height: 15px;
-      fill: #52eeb8;
-      flex: 0 0 auto;
-    }
-
-    .trust-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 17px;
-    }
-
-    .trust-item {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 8px 5px;
-      border: 1px solid rgba(196, 255, 237, 0.1);
-      border-radius: 10px;
-      background: rgba(0, 0, 0, 0.08);
-      color: #8da69e;
-      font-size: 9px;
-      font-weight: 600;
-    }
-
-    .trust-item svg {
-      width: 12px;
-      height: 12px;
-      fill: #4ce9b3;
-    }
-
-    .card-links {
-      display: flex;
-      justify-content: center;
-      gap: 30px;
-      margin: 31px -32px -27px;
-      padding: 20px 15px;
-      border-top: 1px solid rgba(198, 255, 237, 0.15);
-      color: #a8bbb5;
-      font-size: 12px;
-    }
-
-    .age-notice {
-      margin: 22px auto 0;
-      text-align: center;
-      color: #879c96;
+    .help {
+      margin: 16px 0 25px;
+      color: #9cb0aa;
       font-size: 11px;
+      font-weight: 500;
       line-height: 1.55;
     }
 
-    .age-notice strong {
-      color: #d7e6e1;
+    .help strong {
+      color: #cfe2dc;
+    }
+
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin: 0 -34px;
+      padding: 17px 16px;
+      border-top: 1px solid rgba(198, 255, 237, 0.13);
+      background: rgba(0, 0, 0, 0.07);
+      color: #8ca49c;
+      font-size: 11px;
+    }
+
+    .bottom-bar span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bottom-bar svg {
+      width: 13px;
+      height: 13px;
+      fill: #43e6ae;
+    }
+
+    .warning {
+      max-width: 470px;
+      margin: 18px auto 0;
+      text-align: center;
+      color: #81958f;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .warning b {
+      color: #cedbd7;
       font-weight: 600;
     }
 
     .brand {
-      margin-top: 14px;
+      margin-top: 10px;
       text-align: center;
-      color: #718781;
-      font-size: 10px;
+      color: #617871;
+      font-size: 9px;
       font-weight: 600;
-      letter-spacing: 2.5px;
+      letter-spacing: 2.6px;
       text-transform: uppercase;
     }
 
     .brand span {
-      color: #44eeb5;
+      color: #43e3ac;
     }
 
-    @keyframes gridMove {
+    @keyframes grid {
       to {
-        background-position: 52px 52px;
+        background-position: 48px 48px;
       }
     }
 
-    @keyframes glowMove {
+    @keyframes aurora {
       to {
-        transform: translate(70px, 50px) scale(1.15);
+        transform: translate(75px, 55px) scale(1.18);
       }
     }
 
-    @keyframes cardEnter {
+    @keyframes rise {
+      0% {
+        transform: translateY(0);
+        opacity: 0;
+      }
+
+      15% {
+        opacity: 0.55;
+      }
+
+      100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+
+    @keyframes enter {
       from {
         opacity: 0;
-        transform: translateY(28px) scale(0.985);
+        transform: translateY(25px) scale(0.98);
       }
 
       to {
@@ -478,9 +465,21 @@
       }
     }
 
-    @keyframes logoPulse {
+    @keyframes cardShine {
+      0%,
+      60% {
+        left: -75%;
+      }
+
+      88%,
+      100% {
+        left: 145%;
+      }
+    }
+
+    @keyframes ring {
       50% {
-        transform: scale(1.06);
+        transform: scale(1.055);
         opacity: 0.28;
       }
     }
@@ -491,165 +490,132 @@
       }
     }
 
-    @keyframes statusBlink {
-      50% {
-        opacity: 0.35;
-        transform: scale(0.75);
+    @keyframes buttonFlow {
+      to {
+        background-position: 250% 0;
       }
     }
 
-    @keyframes buttonGradient {
+    @keyframes buttonPulse {
       50% {
-        background-position: 100% 0;
-      }
-    }
-
-    @keyframes buttonGlow {
-      50% {
-        box-shadow: 0 18px 45px rgba(17, 226, 157, 0.35);
+        box-shadow: 0 17px 43px rgba(29, 226, 158, 0.36);
       }
     }
 
     @keyframes shine {
       0%,
-      55% {
-        left: -75%;
+      52% {
+        left: -60%;
       }
 
-      85%,
+      82%,
       100% {
-        left: 140%;
+        left: 145%;
       }
     }
 
-    @keyframes particleUp {
-      0% {
-        transform: translateY(0);
-        opacity: 0;
+    @media (max-width: 560px) {
+      .page {
+        padding: 20px 13px 18px;
       }
 
-      16% {
-        opacity: 0.5;
+      .card {
+        border-radius: 29px;
       }
 
-      100% {
-        transform: translateY(-110vh);
-        opacity: 0;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .veer-page {
-        padding: 24px 22px 22px;
-        align-items: center;
+      .card-inner {
+        padding: 29px 22px 0;
+        border-radius: 28px;
       }
 
-      .download-card {
-        border-radius: 33px;
+      .logo-wrap {
+        width: 121px;
+        height: 121px;
+        margin-bottom: 23px;
       }
 
-      .card-content {
-        padding: 29px 27px 25px;
-      }
-
-      .official-badge {
-        margin-bottom: 21px;
-      }
-
-      .app-logo {
-        width: 138px;
-        height: 138px;
-        margin-bottom: 27px;
-        border-width: 10px;
-        border-radius: 38px;
-      }
-
-      .logo-name {
-        font-size: 18px;
-      }
-
-      h1 {
-        font-size: 42px;
-        letter-spacing: -1.7px;
-      }
-
-      .subtitle {
-        margin: 17px auto 27px;
-        font-size: 14px;
-      }
-
-      .data-item {
-        padding: 15px 5px;
-      }
-
-      .data-item small {
-        font-size: 10px;
-      }
-
-      .data-item strong {
-        font-size: 17px;
-      }
-
-      .download-button {
-        min-height: 69px;
-        font-size: 19px;
-      }
-
-      .card-links {
-        margin-right: -27px;
-        margin-bottom: -25px;
-        margin-left: -27px;
-      }
-    }
-
-    @media (max-width: 390px) {
-      .veer-page {
-        padding-right: 13px;
-        padding-left: 13px;
-      }
-
-      .card-content {
-        padding-right: 19px;
-        padding-left: 19px;
-      }
-
-      .app-logo {
-        width: 120px;
-        height: 120px;
+      .logo {
         border-width: 8px;
-        border-radius: 32px;
+        border-radius: 31px;
       }
 
-      .logo-name {
+      .logo-ring {
+        border-radius: 35px;
+      }
+
+      .cards-icon {
+        width: 36px;
+        height: 25px;
+      }
+
+      .logo-word {
         font-size: 15px;
       }
 
       h1 {
-        font-size: 36px;
+        font-size: 39px;
+        letter-spacing: -1.6px;
       }
 
       .subtitle {
+        margin: 14px auto 23px;
         font-size: 12px;
       }
 
-      .app-data {
-        border-radius: 17px;
+      .meta {
+        margin-bottom: 24px;
+        border-radius: 15px;
       }
 
-      .data-item strong {
+      .meta-item {
+        padding: 13px 4px;
+      }
+
+      .meta-item small {
+        font-size: 9px;
+      }
+
+      .meta-item strong {
         font-size: 15px;
       }
 
-      .download-button {
+      .download {
         min-height: 61px;
-        border-radius: 18px;
+        border-radius: 16px;
         font-size: 17px;
       }
 
-      .card-links {
-        margin-right: -19px;
-        margin-left: -19px;
-        font-size: 11px;
+      .help {
+        margin: 14px 0 21px;
+        font-size: 10px;
+      }
+
+      .bottom-bar {
+        margin: 0 -22px;
+        padding: 15px 10px;
+        font-size: 10px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .page {
+        padding-right: 9px;
+        padding-left: 9px;
+      }
+
+      .card-inner {
+        padding-right: 16px;
+        padding-left: 16px;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+
+      .bottom-bar {
+        margin-right: -16px;
+        margin-left: -16px;
+        gap: 14px;
       }
     }
 
@@ -665,40 +631,72 @@
 
 <body>
 
-  <main class="veer-page">
+  <main class="page">
 
-    <div class="glow one"></div>
-    <div class="glow two"></div>
+    <div class="aurora a"></div>
+    <div class="aurora b"></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
 
-    <div
-      class="particle-box"
-      id="particleBox"
-      aria-hidden="true">
-    </div>
+    <div class="wrap">
 
-    <div class="page-wrap">
+      <section class="card">
 
-      <section
-        class="download-card"
-        aria-label="Veer Game Admin Panel APK download">
+        <div class="card-inner">
 
-        <div class="card-content">
+          <div class="logo-wrap">
 
-          <div class="official-badge">
-            <i></i>
-            Official Android Access
-          </div>
+            <div class="logo-ring"></div>
 
-          <div
-            class="app-logo"
-            aria-label="Veer Game logo">
+            <div class="logo">
 
-            <div class="logo-name">
-              <i></i>
-              <i></i>
-              VEER.<span>GAME</span>
+              <svg class="cards-icon" viewBox="0 0 60 40" aria-hidden="true">
+
+                <rect
+                  x="8"
+                  y="8"
+                  width="22"
+                  height="29"
+                  rx="3"
+                  fill="#f5f5f5"
+                  transform="rotate(-14 19 22)"
+                />
+
+                <path
+                  d="M18 16c2-3 6 0 3 3-3 3-3 3-3 3s0 0-3-3c-3-3 1-6 3-3Z"
+                  fill="#ef4f5b"
+                />
+
+                <rect
+                  x="30"
+                  y="7"
+                  width="22"
+                  height="29"
+                  rx="3"
+                  fill="#f5f5f5"
+                  transform="rotate(14 41 22)"
+                />
+
+                <path
+                  d="m42 16 4 4-4 4-4-4 4-4Z"
+                  fill="#25c987"
+                />
+
+                <circle
+                  cx="30"
+                  cy="20"
+                  r="7"
+                  fill="#ffd64a"
+                  stroke="#ffffff"
+                  stroke-width="2"
+                />
+
+              </svg>
+
+              <div class="logo-word">
+                VEER.<span>GAME</span>
+              </div>
+
             </div>
-
           </div>
 
           <h1>
@@ -710,19 +708,19 @@
             Private Android app access for registered members.
           </p>
 
-          <div class="app-data">
+          <div class="meta">
 
-            <div class="data-item">
+            <div class="meta-item">
               <small>Version</small>
               <strong>1.0.5</strong>
             </div>
 
-            <div class="data-item">
+            <div class="meta-item">
               <small>Size</small>
               <strong>1.4 MB</strong>
             </div>
 
-            <div class="data-item">
+            <div class="meta-item">
               <small>Type</small>
               <strong>APK</strong>
             </div>
@@ -730,70 +728,53 @@
           </div>
 
           <a
-            class="download-button"
+            class="download"
             href="https://nx3r.com/dl/VeerWin%20VIP.apk"
             target="_blank"
-            rel="noopener noreferrer">
+            rel="noopener noreferrer"
+          >
 
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M11 3h2v9.59l3.3-3.29 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4 3.3 3.29V3Zm-6 14v2h14v-2h2v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2h2Z"/>
+              <path d="M11 3h2v9.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4 3.3 3.3V3ZM5 18h14v-2h2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3h2v2Z"/>
             </svg>
 
             Download APK
           </a>
 
-          <p class="install-note">
-
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m12 2 7 3v6c0 5-3 9-7 11-4-2-7-6-7-11V5l7-3Zm0 3.2L7 7.3V11c0 3.7 2 6.8 5 8.6 3-1.8 5-4.9 5-8.6V7.3l-5-2.1Zm-1 9.6-2.7-2.7 1.4-1.4 1.3 1.3 3.3-3.3 1.4 1.4-4.7 4.7Z"/>
-            </svg>
-
+          <p class="help">
+            <strong>Quick setup:</strong>
             Download, install, then register inside the app.
           </p>
 
-          <div class="trust-row">
+          <div class="bottom-bar">
 
-            <div class="trust-item">
+            <span>
 
               <svg viewBox="0 0 24 24">
                 <path d="M12 2 4 5v6c0 5.1 3.4 9.7 8 11 4.6-1.3 8-5.9 8-11V5l-8-3Z"/>
               </svg>
 
               Private Access
-            </div>
+            </span>
 
-            <div class="trust-item">
-
-              <svg viewBox="0 0 24 24">
-                <path d="M17 8h-1V6a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9h14v-9a2 2 0 0 0-2-2Zm-7-2a2 2 0 0 1 4 0v2h-4V6Z"/>
-              </svg>
-
-              Member Login
-            </div>
-
-            <div class="trust-item">
+            <span>
 
               <svg viewBox="0 0 24 24">
-                <path d="M17 1.8 15.8 4A8 8 0 0 0 8.2 4L7 1.8 5.7 2.5 7 4.9A8 8 0 0 0 4 11h16a8 8 0 0 0-3-6.1l1.3-2.4L17 1.8ZM8 8H6.5V6.5H8V8Zm9.5 0H16V6.5h1.5V8Z"/>
+                <path d="M17 1.8 15.8 4A8 8 0 0 0 8.2 4L7 1.8 5.7 2.5 7 4.9A8 8 0 0 0 4 11h16a8 8 0 0 0-3-6.1l1.3-2.4L17 1.8Z"/>
               </svg>
 
-              Android APK
-            </div>
+              Android App
+            </span>
 
-          </div>
-
-          <div class="card-links">
-            <span>Privacy</span>
-            <span>Terms</span>
           </div>
 
         </div>
       </section>
 
-      <p class="age-notice">
-        <strong>18+ only.</strong>
-        Private access only. Follow applicable local rules and review app
-        permissions before installation.
+      <p class="warning">
+        <b>18+ only.</b>
+        Install APK files only from sources you trust. Review permissions and
+        follow applicable local rules.
       </p>
 
       <div class="brand">
@@ -805,7 +786,7 @@
 
   <script>
     (function () {
-      var box = document.getElementById("particleBox");
+      var box = document.getElementById("dots");
 
       if (
         !box ||
@@ -814,13 +795,13 @@
         return;
       }
 
-      for (var i = 0; i < 18; i++) {
+      for (var i = 0; i < 20; i++) {
         var dot = document.createElement("span");
 
-        dot.className = "particle";
+        dot.className = "dot";
         dot.style.left = Math.random() * 100 + "%";
-        dot.style.animationDuration = 8 + Math.random() * 8 + "s";
-        dot.style.animationDelay = -Math.random() * 14 + "s";
+        dot.style.animationDuration = 8 + Math.random() * 9 + "s";
+        dot.style.animationDelay = -Math.random() * 15 + "s";
 
         box.appendChild(dot);
       }
