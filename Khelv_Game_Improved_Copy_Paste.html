@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102f80">
+  <meta name="description" content="Khelv Game registration access page.">
+  <title>Khelv Game | Register</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--gold:#ffd34f;--gold2:#f3b927;--blue:#1746b4;--navy:#071b50;--white:#fff}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{min-height:100%;width:100%;font-family:'Poppins',sans-serif;color:var(--white)}
+    body{overflow-x:hidden;background:#071b50}
+    .page{position:relative;isolation:isolate;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:30px 16px 24px;background:radial-gradient(circle at 50% -8%,rgba(91,142,255,.34),transparent 40%),radial-gradient(circle at 90% 90%,rgba(255,197,55,.13),transparent 31%),linear-gradient(150deg,#1b4dbb 0%,#102f80 48%,#071b50 100%)}
+    .page:before{content:"";position:absolute;inset:-70px;z-index:-3;opacity:.17;background-image:linear-gradient(rgba(255,220,120,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,220,120,.09) 1px,transparent 1px);background-size:48px 48px;transform:perspective(520px) rotateX(58deg) scale(1.4);animation:gridMove 18s linear infinite}
+    .glow{position:absolute;z-index:-2;width:340px;height:340px;border-radius:50%;filter:blur(105px);opacity:.17;pointer-events:none;animation:glowMove 10s ease-in-out infinite alternate}
+    .glow.one{top:-180px;left:-140px;background:#5b91ff}.glow.two{right:-160px;bottom:-180px;background:#ffc83d;animation-delay:-4s}
+    .particles{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+    .particle{position:absolute;bottom:-18px;width:4px;height:4px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);opacity:0;animation:rise linear infinite}
+    .wrap{width:min(100%,510px);animation:enter .75s cubic-bezier(.2,.8,.2,1) both}
+    .card{position:relative;padding:1px;border-radius:32px;overflow:hidden;background:linear-gradient(145deg,rgba(255,231,160,.82),rgba(255,194,55,.12),rgba(255,235,160,.42));box-shadow:0 34px 90px rgba(0,0,0,.43),0 0 55px rgba(255,194,55,.11)}
+    .card:before{content:"";position:absolute;top:-70%;left:-65%;width:38%;height:240%;z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);transform:rotate(18deg);animation:cardShine 8s ease-in-out infinite}
+    .inner{position:relative;overflow:hidden;text-align:center;padding:34px 34px 0;border-radius:31px;background:radial-gradient(circle at 50% 0,rgba(255,205,65,.15),transparent 35%),linear-gradient(150deg,rgba(24,66,164,.99),rgba(8,29,83,.99))}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 auto 23px;padding:7px 13px;border:1px solid rgba(255,215,100,.34);border-radius:99px;background:rgba(255,255,255,.055);color:#ffe69a;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+    .eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+    .logo-wrap{position:relative;width:148px;height:148px;margin:0 auto 25px}
+    .logo-ring{position:absolute;inset:-9px;border:1px solid rgba(255,210,75,.42);border-radius:39px;animation:ring 3s ease-in-out infinite}
+    .logo{position:relative;width:100%;height:100%;padding:0;overflow:hidden;border:3px solid #f6c84b;border-radius:31px;background:#153d9c;box-shadow:0 17px 38px rgba(0,0,0,.38),0 0 0 2px rgba(36,79,180,.85),0 0 34px rgba(255,197,55,.20);animation:logoFloat 4.5s ease-in-out infinite}
+    .logo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:27px}
+    h1{font-size:clamp(36px,8vw,49px);line-height:1.08;font-weight:800;letter-spacing:-1.8px;text-shadow:0 4px 18px rgba(0,0,0,.18)}
+    h1 span{display:block;color:#fff}
+    h1 .gold{color:var(--gold);text-shadow:0 3px 0 rgba(112,65,0,.28),0 0 24px rgba(255,205,70,.16)}
+    .subtitle{max-width:365px;margin:15px auto 25px;color:#d4defb;font-size:13px;font-weight:500;line-height:1.75}
+    .details{display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden;margin-bottom:25px;border:1px solid rgba(255,218,120,.27);border-radius:17px;background:rgba(255,255,255,.035)}
+    .detail{padding:14px 6px}
+    .detail+.detail{border-left:1px solid rgba(255,218,120,.20)}
+    .detail small{display:block;margin-bottom:4px;color:#c1cff3;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+    .detail strong{display:block;color:#fff;font-size:14px;font-weight:700}
+    .register{position:relative;min-height:65px;display:flex;align-items:center;justify-content:center;gap:11px;overflow:hidden;border:1px solid rgba(255,244,190,.75);border-radius:17px;background:linear-gradient(105deg,#ffe477 0%,#f4bd32 42%,#ffdf68 72%,#f5bd32 100%);background-size:220% 100%;color:#172b67;text-decoration:none;font-size:18px;font-weight:800;letter-spacing:.2px;box-shadow:0 13px 32px rgba(244,190,43,.24),inset 0 1px 0 rgba(255,255,255,.55);animation:buttonFlow 6s linear infinite,buttonPulse 2.8s ease-in-out infinite;transition:transform .22s ease,filter .22s ease}
+    .register:hover{transform:translateY(-3px);filter:brightness(1.06)}
+    .register:active{transform:translateY(0) scale(.99)}
+    .register:focus-visible{outline:3px solid #fff;outline-offset:4px}
+    .register svg{width:22px;height:22px;fill:currentColor;flex:none}
+    .register:after{content:"";position:absolute;top:-70%;left:-55%;width:28%;height:240%;background:rgba(255,255,255,.48);transform:rotate(22deg);animation:buttonShine 3.6s ease-in-out infinite;pointer-events:none}
+    .hint{margin:13px 0 22px;color:#c5d2f3;font-size:10px;line-height:1.6}
+    .hint strong{color:#fff0bd}
+    .bottom{display:flex;align-items:center;justify-content:center;gap:24px;margin:0 -34px;padding:16px 12px;border-top:1px solid rgba(255,218,120,.17);background:rgba(0,0,0,.09);color:#c2d0f5;font-size:10px;font-weight:500}
+    .bottom span{display:flex;align-items:center;gap:7px}
+    .bottom svg{width:14px;height:14px;fill:var(--gold)}
+    .notice{max-width:460px;margin:16px auto 0;text-align:center;color:#c0ccef;font-size:10px;line-height:1.7}
+    .notice strong{color:#fff0bd}
+    .brand{margin-top:11px;text-align:center;color:#aebfe9;font-size:9px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase}
+    .brand span{color:var(--gold)}
+    @keyframes gridMove{to{background-position:48px 48px}}
+    @keyframes glowMove{to{transform:translate(65px,50px) scale(1.16)}}
+    @keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.55}100%{transform:translateY(-110vh);opacity:0}}
+    @keyframes enter{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+    @keyframes cardShine{0%,65%{left:-65%}90%,100%{left:145%}}
+    @keyframes ring{50%{transform:scale(1.045);opacity:.30}}
+    @keyframes logoFloat{50%{transform:translateY(-4px)}}
+    @keyframes buttonFlow{to{background-position:220% 0}}
+    @keyframes buttonPulse{50%{box-shadow:0 16px 39px rgba(244,190,43,.35),inset 0 1px 0 rgba(255,255,255,.55)}}
+    @keyframes buttonShine{0%,55%{left:-55%}82%,100%{left:145%}}
+    @media(max-width:560px){.page{padding:20px 13px 18px}.card{border-radius:28px}.inner{padding:27px 21px 0;border-radius:27px}.eyebrow{margin-bottom:21px;font-size:9px}.logo-wrap{width:125px;height:125px;margin-bottom:22px}.logo{border-radius:27px}.logo img{border-radius:23px}.logo-ring{border-radius:34px}h1{font-size:38px;letter-spacing:-1.3px}.subtitle{margin:13px auto 21px;font-size:12px}.details{margin-bottom:21px;border-radius:15px}.detail{padding:12px 4px}.detail small{font-size:8px}.detail strong{font-size:13px}.register{min-height:60px;border-radius:15px;font-size:16px}.hint{margin:12px 0 19px;font-size:9px}.bottom{margin:0 -21px;padding:14px 8px;gap:17px;font-size:9px}}
+    @media(max-width:360px){.page{padding-right:9px;padding-left:9px}.inner{padding-right:15px;padding-left:15px}h1{font-size:34px}.bottom{margin-right:-15px;margin-left:-15px;gap:12px;font-size:8px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="glow one" aria-hidden="true"></div>
+    <div class="glow two" aria-hidden="true"></div>
+    <div class="particles" id="particles" aria-hidden="true"></div>
+    <div class="wrap">
+      <section class="card" aria-label="Khelv Game registration">
+        <div class="inner">
+          <div class="eyebrow">Khelv Game Access</div>
+          <div class="logo-wrap">
+            <div class="logo-ring" aria-hidden="true"></div>
+            <div class="logo"><img src="data:image/webp;base64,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" alt="Khelv.com game logo"></div>
+          </div>
+          <h1><span>Welcome to</span><span class="gold">Khelv Game</span></h1>
+          <p class="subtitle">Create your account and continue to the Khelv Game registration page using your invitation link.</p>
+          <div class="details" aria-label="Registration details">
+            <div class="detail"><small>Platform</small><strong>Web</strong></div>
+            <div class="detail"><small>Access</small><strong>Invite Link</strong></div>
+            <div class="detail"><small>Age</small><strong>18+ Only</strong></div>
+          </div>
+          <a class="register" href="https://www.khelv5.com/#/register?invitationCode=92358104013" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 15-5-5 1.4-1.4L11 14.2l5.6-5.6L18 10l-7 7Z"/></svg>
+            Create Your Account
+          </a>
+          <p class="hint"><strong>Quick access:</strong> Tap the button above to open the registration page in a new tab.</p>
+          <div class="bottom">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5.1 3.4 9.7 8 11 4.6-1.3 8-5.9 8-11V5l-8-3Z"/></svg>Registration Access</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5v5.4l3.5 2.1-1 1.7-4.5-2.8V7h2Z"/></svg>Invitation Enabled</span>
+          </div>
+        </div>
+      </section>
+      <p class="notice"><strong>18+ only.</strong> Please review the platform's terms and applicable local laws before participating. Never share your password or OTP with anyone.</p>
+      <div class="brand">DESIGNED BY <span>FLOX ADS</span></div>
+    </div>
+  </main>
+  <script>
+    (function(){
+      var box=document.getElementById('particles');
+      if(!box||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      for(var i=0;i<18;i++){
+        var dot=document.createElement('span');
+        dot.className='particle';
+        dot.style.left=(Math.random()*100)+'%';
+        dot.style.animationDuration=(9+Math.random()*9)+'s';
+        dot.style.animationDelay=(-Math.random()*16)+'s';
+        box.appendChild(dot);
+      }
+    })();
+  </script>
+</body>
+</html>
